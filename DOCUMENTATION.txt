@@ -1,0 +1,95 @@
+# Documentation – CovoitGo
+## Sprint IV
+
+### 1. Cas d'utilisation (Use Case)
+
+Un diagramme Use Case montre les utilisateurs et les actions qu'ils peuvent faire.
+
+Dans CovoitGo, il y a trois acteurs :
+- Visiteur : consulter les trajets, s'inscrire et se connecter.
+- Passager : rechercher et réserver un trajet.
+- Conducteur : ajouter un trajet.
+
+### 2. ERD
+
+L'ERD représente les tables et les relations entre elles.
+
+Notre base de données contient 4 tables :
+- `users` : les utilisateurs.
+- `trips` : les trajets.
+- `reservations` : les réservations.
+- `reviews` : les avis.
+
+**Clé primaire (PK) :** identifie chaque ligne.
+
+**Clé étrangère (FK) :** relie deux tables.
+
+### 3. Les jointures SQL
+
+Une jointure permet de récupérer des informations de plusieurs tables.
+
+- `INNER JOIN` : affiche les lignes qui correspondent dans les deux tables.
+- `LEFT JOIN` : affiche toutes les lignes de la première table, même sans correspondance.
+
+Exemple :
+
+```sql
+SELECT users.name, trips.departure_city
+FROM users
+INNER JOIN trips
+ON users.id = trips.driver_id;
+```
+
+### 4. La normalisation
+
+La normalisation permet d'organiser les données et d'éviter les répétitions.
+
+Dans CovoitGo, chaque table contient des informations différentes.
+
+### 5. PDO
+
+PDO permet de connecter PHP à MySQL.
+
+Exemple :
+
+```php
+$pdo = new PDO(
+    "mysql:host=localhost;dbname=CovoitGo",
+    "root",
+    ""
+);
+```
+
+### 6. Les formulaires
+
+Un formulaire permet à l'utilisateur d'envoyer des informations.
+
+- `GET` : envoie les données dans l'URL, par exemple pour rechercher un trajet.
+- `POST` : envoie les données sans les afficher dans l'URL, par exemple pour se connecter.
+
+### 7. Les sessions
+
+Une session permet de garder les informations de l'utilisateur pendant sa navigation.
+
+Exemple :
+
+```php
+session_start();
+$_SESSION['user_id'] = $user['id'];
+```
+
+### 8. L'injection SQL
+
+L'injection SQL est une attaque qui peut modifier ou lire les données de la base de données.
+
+Pour se protéger, on utilise les requêtes préparées avec PDO :
+
+```php
+$sql = "SELECT * FROM users WHERE email = ?";
+$stmt = $pdo->prepare($sql);
+$stmt->execute([$email]);
+```
+
+### Conclusion
+
+Ces notions permettent de créer une application organisée, fonctionnelle et sécurisée comme CovoitGo.
