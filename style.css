@@ -324,3 +324,78 @@ th {
         padding: 20px;
     }
 }
+
+
+/* MES TRAJETS */
+
+.my-trips {
+    padding: 55px 0;
+}
+
+.my-trips-title {
+    color: #123b2d;
+    font-size: 30px;
+    margin-bottom: 30px;
+    text-align: left;
+}
+
+.my-trips .card {
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.my-trips .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 22px #123b2d12;
+}
+
+.trip-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.trip-actions form {
+    flex: 1;
+}
+
+.trip-actions .btn {
+    width: 100%;
+    text-align: center;
+}
+
+.btn-delete {
+    background: #fff0f0;
+    color: #c0392b;
+    border: 1px solid #f2d1cd;
+}
+
+.btn-delete:hover {
+    background: #c0392b;
+    color: white;
+}
+
+@media (max-width: 550px) {
+    .trip-actions {
+        flex-direction: column;
+    }
+}
+
+
+
+/* RESERVATIONS */
+
+.reservations-title {
+    color: #123b2d;
+    font-size: 28px;
+    margin-bottom: 30px;
+}
+
+.reservations-title + .cards .card {
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.reservations-title + .cards .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 22px #123b2d12;
+}
+
